@@ -297,6 +297,38 @@ URL, then scaled to the site's 1600x900 and given the same vignette as the show 
    uses the on-screen wording, because that is what the poster shows. One of the two is
    wrong on the upload.
 
+## Hosting: now permanent, no more tunnels
+
+**The site is live at https://jdozer-hub.github.io/portfolio/** - a GitHub Pages URL that
+does not expire, does not depend on any machine being awake, and does not need a tunnel.
+
+Why this changed: the temporary tunnels failed repeatedly, and the failure mode was
+misleading. The cloudflared process stays alive and healthy, the hostname resolves, and the
+URL simply returns nothing to everyone - so it looked like a problem on Joseph's end when it
+was not. One tunnel was confirmed dead while the local server was answering 200 on the same
+files. A temporary tunnel is not hosting, and it is not something to send a recruiter.
+
+The project is a git repository now, and the source lives at
+https://github.com/JDozer-hub/portfolio. Pages was enabled on the main branch with HTTPS
+enforced. The repo is public, which is what free GitHub Pages requires, and is fine for a
+portfolio that is meant to be seen.
+
+**This is the deploy loop from here on:** change the files, then
+
+```bash
+cd /Users/josephdawes/portfolio
+git add -A && git commit -m "..." && git push
+```
+
+Pages rebuilds in about a minute and the live site updates. No tunnel to restart, no URL to
+send again.
+
+Notes both pages work from a URL **subpath** (`/portfolio/`), which is why every reference in
+the HTML is relative - no leading slashes anywhere in `href` or `src`. Keep it that way, or
+a move to a custom domain will break images.
+
+If the whole thing ever needs to come down: `gh repo delete JDozer-hub/portfolio`.
+
 ## Ambiguities and missing material
 
 1. **The three missing file sets listed above.** Wingmen banner, camera archive frames,
