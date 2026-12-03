@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-store">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Joseph Dawes is a producer building video and podcast franchises from concept through publication, covering show development, production leadership, YouTube packaging, and camera and field production.">
+<link rel="icon" href="data:,">
+<title>Joseph Dawes | Producer, Content and YouTube Strategy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Non blocking on purpose: a pending external stylesheet blocks the inline
+     script, so a slow font host would render an empty page. -->
+<link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'"
+  href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<noscript><link rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<style>
+/* ============================================================
+   Broadcast direction, tuned for a portfolio rather than a
+   graphics package: condensed uppercase display type, hard rules,
+   a data panel language for the numbers, and lower third headers
+   on the case studies. The palette stays narrow on purpose so the
+   real show artwork supplies the colour.
+   ============================================================ */
+:root{
+  --bg:#050506; --panel:#0c0c0e; --panel2:#121216;
+  --ink:#f4f4f2; --dim:#a3a39e; --faint:#7a7a75;
+  --line:#22222a; --line2:#33333d;
+  --sig:#ff4d00; --sig2:#00e5ff;
+  --f-display:'Barlow Condensed',Impact,system-ui,sans-serif;
+  --f-body:'Archivo',system-ui,-apple-system,sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --pad:clamp(18px,4vw,60px);
+  --maxw:1440px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}
+  *{animation-duration:.01ms !important;transition-duration:.01ms !important}}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);
+  font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sig);outline-offset:3px}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad)}
+.mono{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--dim)}
+
+/* ---------- header ---------- */
+.hd{position:sticky;top:0;z-index:40;background:rgba(5,5,6,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line)}
+.hd-in{display:flex;align-items:center;gap:clamp(12px,2.5vw,34px);padding-block:13px}
+.brand{font-family:var(--f-display);font-weight:700;font-size:25px;line-height:.95;
+  text-transform:uppercase;letter-spacing:.02em}
+.brand small{display:block;font-family:var(--f-mono);font-size:9px;letter-spacing:.17em;
+  text-transform:uppercase;color:var(--dim);font-weight:400;margin-top:3px}
+.nav{display:flex;gap:clamp(12px,2vw,26px);margin-left:auto;flex-wrap:wrap}
+.nav a{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--dim);text-decoration:none;padding:12px 0;border-bottom:2px solid transparent;
+  transition:color .2s,border-color .2s}
+.nav a:hover{color:var(--ink)}
+.nav a[aria-current="page"]{color:var(--sig);border-bottom-color:var(--sig)}
+.here{display:flex;align-items:center;gap:8px;border:1px solid var(--line2);padding:6px 10px;
+  font-family:var(--f-mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--dim);white-space:nowrap}
+.bars{display:flex;height:6px}
+.bars i{flex:1}
+.bars i:nth-child(1){background:#c0c0bd}.bars i:nth-child(2){background:#c8c400}
+.bars i:nth-child(3){background:#00c8c8}.bars i:nth-child(4){background:#00c400}
+.bars i:nth-child(5){background:#c800c8}.bars i:nth-child(6){background:#c80000}
+.bars i:nth-child(7){background:#0000c8}.bars i:nth-child(8){background:#101010}
+
+/* ---------- hero ---------- */
+.hero{padding-block:clamp(26px,4.4vw,56px) clamp(20px,3.4vw,38px)}
+.kicker{color:var(--sig);display:block;margin-bottom:clamp(12px,2vw,22px)}
+h1{font-family:var(--f-display);font-weight:700;text-transform:uppercase;
+  font-size:clamp(32px,5.6vw,84px);line-height:.87;letter-spacing:.005em;max-width:21ch;
+  text-wrap:balance}
+.hero-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);
+  gap:clamp(20px,4vw,60px);margin-top:clamp(20px,3.5vw,40px);
+  border-top:3px solid var(--sig);padding-top:clamp(14px,2vw,22px);align-items:start}
+.hero-body p{font-size:clamp(15px,1.15vw,18px);color:var(--ink);max-width:58ch}
+.hero-body p+p{margin-top:14px;color:var(--dim)}
+
+/* route to the camera page, stated on the first screen */
+.route{border:1px solid var(--line2);background:var(--panel);padding:clamp(14px,1.8vw,20px)}
+.route h2{font-family:var(--f-display);font-weight:700;text-transform:uppercase;
+  font-size:clamp(19px,2vw,28px);line-height:1;margin-bottom:8px}
+.route p{color:var(--dim);font-size:14.5px;margin-bottom:16px}
+.route a{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-mono);
+  font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--bg);
+  background:var(--sig);text-decoration:none;padding:12px 15px;font-weight:500}
+.route a:hover{background:var(--sig2);color:var(--bg)}
+
+/* ---------- portfolio totals ---------- */
+.totals{border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:var(--panel);margin-top:clamp(18px,2.6vw,32px)}
+.totals-in{padding-block:clamp(20px,3vw,38px)}
+.totals-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:clamp(14px,2vw,24px)}
+.totals-head h2{font-family:var(--f-display);font-weight:700;text-transform:uppercase;
+  font-size:clamp(18px,1.9vw,26px);line-height:1}
+.totals-head .mono{color:var(--sig)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;
+  background:var(--line)}
+.stat{background:var(--panel2);padding:clamp(14px,2vw,24px) clamp(14px,2vw,22px)}
+.stat b{display:block;font-family:var(--f-display);font-weight:700;
+  font-size:clamp(40px,6vw,84px);line-height:.9;letter-spacing:-.01em}
+.stat span{display:block;margin-top:8px}
+.stat em{font-style:normal;color:var(--faint);font-size:13px;display:block;margin-top:6px}
+.totals-note{margin-top:clamp(14px,2vw,22px);color:var(--dim);font-size:13.5px;max-width:96ch}
+.totals-note b{color:var(--ink);font-weight:600}
+
+/* ---------- selected work ---------- */
+section.band{padding-block:clamp(40px,6vw,88px);border-top:1px solid var(--line)}
+.band-head{display:flex;align-items:flex-end;gap:clamp(12px,2.5vw,28px);flex-wrap:wrap;
+  margin-bottom:clamp(20px,3vw,40px)}
+.band-head h2{font-family:var(--f-display);font-weight:700;text-transform:uppercase;
+  font-size:clamp(26px,3.6vw,56px);line-height:.92}
+.band-head .mono{margin-left:auto}
+.cases{display:grid;gap:clamp(14px,2vw,26px)}
+.case{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);
+  gap:clamp(16px,2.5vw,34px);border:1px solid var(--line);background:var(--panel)}
+.case-media{position:relative;background:#000;min-height:100%}
+.case-media img{width:100%;height:100%;object-fit:cover}
+/* Every show art is one identical 1600x900 frame, so no per-card fitting is
+   needed and nothing can crop or letterbox. The dark diagonal plate behind the
+   logo marks is baked into those files, which is why there is no artwork
+   padding rule here any more. */
+/* Every show card is full width and every piece of artwork fills it at the
+   same 16 to 9, taken from the image itself, so the panels are identical at
+   every viewport and nothing is cropped or letterboxed. Pressing play does not
+   change the panel's shape either, because the artwork and the player now share
+   one aspect ratio. */
+.case.wide{grid-template-columns:1fr}
+.case.wide .case-media{min-height:0;display:block;background:#0b0b0d;overflow:hidden}
+.case.wide .case-media img{position:static;width:100%;height:auto;display:block}
+/* a show with no supplied media gets typography, never a fake image */
+.case-media.typographic{display:grid;place-items:center;padding:clamp(22px,3.5vw,50px);
+  background:repeating-linear-gradient(45deg,#111114 0 14px,#0b0b0d 14px 28px)}
+.case-media.typographic div{text-align:left}
+.case-media.typographic span{display:block;margin-bottom:12px;color:var(--faint)}
+.case-media.typographic strong{display:block;font-family:var(--f-display);font-weight:700;
+  text-transform:uppercase;font-size:clamp(24px,3.2vw,52px);line-height:.94;color:var(--ink)}
+.case-media.typographic strong+strong{color:var(--sig);margin-top:2px}
+.case-body{padding:clamp(16px,2.2vw,30px);display:flex;flex-direction:column;gap:clamp(12px,1.8vw,20px)}
+.case-head{border-left:4px solid var(--sig);padding-left:14px}
+.case-head h3{font-family:var(--f-display);font-weight:700;text-transform:uppercase;
+  font-size:clamp(22px,2.6vw,40px);line-height:.95}
+.case-head .role{display:block;margin-top:6px;color:var(--sig)}
+.facts{display:grid;gap:0;border-top:1px solid var(--line)}
+.facts>div{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:16px;
+  padding:11px 0;border-bottom:1px solid var(--line)}
+.facts dt{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--faint);padding-top:4px}
+.facts dd{font-size:14.5px;color:var(--ink)}
+/* series results are deliberately styled unlike the portfolio totals */
+.facts .result dd{font-family:var(--f-display);font-weight:700;text-transform:uppercase;
+  font-size:clamp(20px,2vw,30px);line-height:1;color:var(--sig2)}
+.facts .result dd small{display:block;font-family:var(--f-mono);font-weight:400;
+  font-size:9.5px;letter-spacing:.16em;color:var(--faint);text-transform:uppercase;margin-top:7px}
+
+/* ---------- experience ---------- */
+.rows{display:grid;gap:0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) minmax(0,210px);
+  gap:clamp(12px,2.5vw,32px);padding:clamp(16px,2.2vw,26px) 0;border-bottom:1px solid var(--line);
+  align-items:start}
+.row .when{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;color:var(--dim);
+  text-transform:uppercase;padding-top:4px}
+.row h3{font-family:var(--f-display);font-weight:700;text-transform:uppercase;
+  font-size:clamp(19px,1.9vw,26px);line-height:1}
+.row .title{color:var(--sig);font-size:14px;margin-top:5px}
+.row .where{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;color:var(--faint);
+  text-transform:uppercase;padding-top:4px}
+.row ul{margin-top:10px;padding-left:18px;display:grid;gap:5px}
+.row li{font-size:14px;color:var(--dim)}
+
+/* ---------- capabilities ---------- */
+.caps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--line)}
+.cap{background:var(--bg);padding:clamp(16px,2vw,26px)}
+.cap h3{font-family:var(--f-display);font-weight:700;text-transform:uppercase;
+  font-size:clamp(17px,1.5vw,21px);line-height:1;margin-bottom:10px;
+  border-bottom:2px solid var(--sig);padding-bottom:9px}
+.cap li{list-style:none;font-size:14px;color:var(--dim);padding:5px 0}
+.cap a{color:var(--sig2)}
+
+/* ---------- education + contact ---------- */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:clamp(20px,4vw,56px)}
+.edu{border:1px solid var(--line);padding:clamp(16px,2vw,26px);background:var(--panel)}
+.edu h3{font-family:var(--f-display);font-weight:700;text-transform:uppercase;
+  font-size:clamp(19px,1.9vw,24px);line-height:1;margin-top:10px}
+.edu p{color:var(--dim);font-size:14.5px;margin-top:6px}
+.contact .label{display:block;margin-bottom:14px}
+.mail{display:inline-block;font-family:var(--f-display);font-weight:700;text-transform:uppercase;
+  font-size:clamp(21px,3.2vw,46px);line-height:1;color:var(--ink);text-decoration:none;
+  border-bottom:3px solid var(--sig);padding-bottom:6px;word-break:break-word}
+.mail:hover{color:var(--sig)}
+.contact p{color:var(--dim);font-size:14.5px;margin-top:18px;max-width:60ch}
+
+footer{border-top:1px solid var(--line);padding-block:22px;margin-top:clamp(20px,4vw,40px)}
+.foot-in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.foot-in a{color:var(--dim)}
+.foot-in a:hover{color:var(--sig)}
+
+@media(max-width:900px){
+  .hero-body,.case,.row{grid-template-columns:1fr}
+  .row{gap:6px}
+  .facts>div{grid-template-columns:1fr;gap:4px}
+  .nav{width:100%;order:3;margin-left:0;gap:14px}
+  .hd-in{flex-wrap:wrap;gap:10px}
+  .here{order:2;margin-left:auto}
+  .case-media{min-height:auto}
+  .band-head .mono{margin-left:0}
+  .nav a{padding:12px 2px;min-height:44px;display:inline-flex;align-items:center}
+}
+</style>
+<link rel="stylesheet" href="assets/video-facade.css?v=5">
+</head>
+<body>
+
+<header class="hd">
+  <div class="wrap hd-in">
+    <div class="brand">Joseph Dawes<small>Producer, content and YouTube strategy</small></div>
+    <nav class="nav" aria-label="Main">
+      <a href="#work" aria-current="page">Selected work</a>
+      <a href="camera.html">Camera and field</a>
+      <a href="#experience">Experience</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <span class="here">Los Angeles, CA</span>
+  </div>
+  <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero wrap">
+  <span class="kicker mono">Producer | UNINTERRUPTED, PAVE Studios, Wave Sports and Entertainment, NFL Media</span>
+  <h1>Producer building video and podcast franchises from concept through publication</h1>
+  <!-- the strongest proof sits directly under the headline, so the numbers are
+       in the first screen with their qualification attached -->
+  <div class="totals" aria-labelledby="totals-h">
+    <div class="totals-in">
+      <div class="totals-head">
+        <h2 id="totals-h">Selected show totals</h2>
+        <span class="mono">As of December 1, 2026</span>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>96M+</b><span class="mono">Show views</span>
+          <em>Channel lifetime totals</em></div>
+        <div class="stat"><b>~407K</b><span class="mono">Subscribers</span>
+          <em>Across those channels</em></div>
+        <div class="stat"><b>3.996M</b><span class="mono">PAVE watch hours</span>
+          <em>Through October 29, 2026</em></div>
+      </div>
+      <p class="totals-note"><b>Show views and subscribers are selected show channel lifetime totals as of December 1, 2026, covering the Clues, Crimes of Reddit, Almost Athletes and Wingmen channels. PAVE watch hours run through October 29, 2026.</b>
+        These are channel results rather than the output of one person alone, and lifetime totals span more than the period I worked on each show. Hidden History and Declassified channel totals are not included, because none are published. Per series figures appear under each show below, and the PAVE portfolio result of 12.26 million views across four series sits in the PAVE Studios entry.</p>
+    </div>
+  </div>
+
+  <div class="hero-body">
+    <div>
+      <p>I develop athlete led and digital shows from concept through publication, leading editorial, production and YouTube strategy. I also work in camera and field production, including major NFL productions.</p>
+    </div>
+    <!-- the route to camera work is stated on the first screen, not buried -->
+    <div class="route">
+      <h2>Camera and field production</h2>
+      <p>Emmy nominated cinematography, NFL event coverage, and camera, lighting and grip work. This side of the portfolio has its own page and its own project detail.</p>
+      <a href="camera.html">See camera and field production</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SELECTED PRODUCING WORK ================= -->
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="band-head">
+      <h2>Selected producing work</h2>
+      <span class="mono">Seven shows</span>
+    </div>
+
+    <div class="cases">
+
+      <!-- UNINTERRUPTED WEEKLY: current work, so it leads the section -->
+      <article class="case wide">
+        <div class="case-media has-video">
+          <img src="assets/shows/uninterrupted-weekly-art.jpg?v=5" width="1600" height="900"
+            alt="Official UNINTERRUPTED Weekly logo: Uninterrupted and WeeKLY set in blue hand drawn lettering on a light grid background.">
+          <button class="play" type="button" data-yt="wiKtdS67mO8" data-episode="Is Lamar Jackson's Prime Officially Over? + Steph Drops Luka" aria-expanded="false" aria-label="Play episode: Is Lamar Jackson's Prime Officially Over? + Steph Drops Luka"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg><span class="dot" aria-hidden="true"></span>Play episode</button>
+        </div>
+        <div class="case-body">
+          <div class="case-head">
+            <h3>UNINTERRUPTED Weekly</h3>
+            <span class="role mono">Producer, October 2026 to present</span>
+          </div>
+          <dl class="facts">
+            <div><dt>Show</dt><dd>Athlete led weekly show from UNINTERRUPTED, published every Thursday on YouTube and podcast platforms.</dd></div>
+            <div><dt>Hosts</dt><dd>Cam Jordan, PJ Tucker and Todd Gurley, with The Pit, the show's producer panel.</dd></div>
+            <div><dt>My part</dt><dd>I lead editorial development and the weekly rundowns, research NFL, NBA and athlete culture stories into recurring segments, create talent briefs, guest prep and taping outlines, and oversee postproduction through delivery of final episodes.</dd></div>
+            <div><dt>Publishing</dt><dd>New episode every Thursday.</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <!-- CLUES -->
+      <article class="case wide">
+        <div class="case-media has-video">
+          <img src="assets/shows/clues-art.jpg?v=5" width="1600" height="900"
+            alt="Official Clues show art: the Clues wordmark in white on a navy background.">
+          <button class="play" type="button" data-yt="p1zBjKVN_2I" data-episode="The American Idol Murderer" aria-expanded="false" aria-label="Play episode: The American Idol Murderer"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg><span class="dot" aria-hidden="true"></span>Play episode</button>
+        </div>
+        <div class="case-body">
+          <div class="case-head">
+            <h3>Clues</h3>
+            <span class="role mono">Producer, production and YouTube packaging</span>
+          </div>
+          <dl class="facts">
+            <div><dt>Show</dt><dd>True crime series produced at PAVE Studios, with episode programming, scripts developed with writers, recording production and postproduction with editors.</dd></div>
+            <div><dt>My part</dt><dd>I ran episode programming and production, and I owned the YouTube packaging: titles, thumbnails, descriptions, chapters and A/B tests, deciding what shipped from click through and retention analytics.</dd></div>
+            <div><dt>Also handled</dt><dd>Trailer scripts, trailers, promotional videos and social clips.</dd></div>
+            <div class="result"><dt>Series result</dt><dd>16.75M views<small>Lifetime channel views</small></dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <!-- CRIMES OF REDDIT -->
+      <article class="case wide">
+        <div class="case-media has-video">
+          <img src="assets/shows/crimes-of-reddit-art.jpg?v=5" width="1600" height="900"
+            alt="Official Crimes of Reddit show art: the show logo in red over its two hosts.">
+          <button class="play" type="button" data-yt="mXmfy3Oa1FI" data-episode="Craigslist Ads That Turned Into Real-Life Horror Stories" aria-expanded="false" aria-label="Play episode: Craigslist Ads That Turned Into Real-Life Horror Stories"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg><span class="dot" aria-hidden="true"></span>Play episode</button>
+        </div>
+        <div class="case-body">
+          <div class="case-head">
+            <h3>Crimes of Reddit</h3>
+            <span class="role mono">Producer, programming and production</span>
+          </div>
+          <dl class="facts">
+            <div><dt>Show</dt><dd>True crime series produced at PAVE Studios as part of the same programming slate as Clues.</dd></div>
+            <div><dt>My part</dt><dd>Programming and production across the series, including script development with writers, recording production and postproduction direction with editors.</dd></div>
+            <div><dt>Packaging</dt><dd>Titles, thumbnails and descriptions, tested against click through and retention data.</dd></div>
+            <div class="result"><dt>Series result</dt><dd>3.41M views<small>Lifetime channel views</small></dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <!-- DECLASSIFIED -->
+      <article class="case wide">
+        <div class="case-media has-video">
+          <img src="assets/shows/declassified-art.jpg?v=5" width="1600" height="900"
+            alt="Official Declassified show art: a close crop of Tracy Walder's eyes between two redacted document strips with blacked out typed lines, above the distressed DECLASSIFIED wordmark and WITH TRACY WALDER.">
+          <button class="play" type="button" data-yt="_RrwrvfESHE" data-episode="I'm Ex-CIA. Here's Where the Kabul Drone Strike Went Wrong." aria-expanded="false" aria-label="Play episode: I'm Ex-CIA. Here's Where the Kabul Drone Strike Went Wrong."><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg><span class="dot" aria-hidden="true"></span>Play episode</button>
+        </div>
+        <div class="case-body">
+          <div class="case-head">
+            <h3>Declassified with Tracy Walder</h3>
+            <span class="role mono">Developed the show at PAVE Studios</span>
+          </div>
+          <dl class="facts">
+            <div><dt>Show</dt><dd>A Rewind Original powered by PAVE Studios, hosted by Tracy Walder, a former CIA officer and FBI agent. A series I developed rather than inherited.</dd></div>
+            <div><dt>My part</dt><dd>I shaped the episode formats, the scripts, the production approach and the launch packaging.</dd></div>
+            <div><dt>Launched</dt><dd>December 1, 2026, with new case files every Tuesday.</dd></div>
+            <div class="result"><dt>Status</dt><dd>Launched<small>First case file published</small></dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <!-- HIDDEN HISTORY -->
+      <article class="case wide">
+        <div class="case-media has-video">
+          <img src="assets/shows/hidden-history-art.jpg?v=5" width="1600" height="900"
+            alt="Official Hidden History show art: the show host holding a magnifying glass in front of a bookshelf.">
+          <button class="play" type="button" data-yt="RTQKFRLMp5A" data-episode="Amelia Earhart Search Update" aria-expanded="false" aria-label="Play episode: Amelia Earhart Search Update"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg><span class="dot" aria-hidden="true"></span>Play episode</button>
+        </div>
+        <div class="case-body">
+          <div class="case-head">
+            <h3>Hidden History</h3>
+            <span class="role mono">Producer, history and true crime programming</span>
+          </div>
+          <dl class="facts">
+            <div><dt>Show</dt><dd>History series produced at PAVE Studios, part of the same slate as the true crime programming above.</dd></div>
+            <div><dt>My part</dt><dd>Episode programming, script development with writers, recording production and postproduction with editors, plus the packaging work applied across the slate.</dd></div>
+            <div class="result"><dt>Series result</dt><dd>No figure reported<small>Not published for this show</small></dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <!-- WAVE SPORTS: two separate shows, not one -->
+      <article class="case wide">
+        <div class="case-media has-video">
+          <img src="assets/shows/almost-athletes-art.jpg?v=5" width="1600" height="900"
+            alt="Official Almost Athletes with Dude Perfect key art: the Almost Athletes wordmark with WITH DUDE PERFECT on a yellow background, and all six of the cast.">
+          <button class="play" type="button" data-yt="zitAPIiHfCY" data-episode="Is Dude Perfect Smarter Than A 5th Grader?" aria-expanded="false" aria-label="Play episode: Is Dude Perfect Smarter Than A 5th Grader?"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg><span class="dot" aria-hidden="true"></span>Play episode</button>
+        </div>
+        <div class="case-body">
+          <div class="case-head">
+            <h3>Almost Athletes</h3>
+            <span class="role mono">Producer, Santa Monica</span>
+          </div>
+          <dl class="facts">
+            <div><dt>Show</dt><dd>Digital series and weekly podcast show produced and scaled at Wave Sports and Entertainment.</dd></div>
+            <div><dt>My part</dt><dd>Developed the show formats, segments and rundowns against audience trends and platform performance, with two full episodes published every week alongside segment cutdowns and social videos.</dd></div>
+            <div><dt>Post</dt><dd>Edit direction, selects, cut notes and QC for every episode and social cutdown.</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="case wide">
+        <div class="case-media has-video">
+          <img src="assets/shows/wingmen-art.jpg?v=5" width="1600" height="900"
+            alt="Official Wingmen key art: Matthew and Brady Tkachuk in hockey helmets against a blurred ice texture, with diagonal red and white speed stripes.">
+          <button class="play" type="button" data-yt="W6vGUrNcUFc" data-episode="Matthew Tkachuk on His Hit on Tyler Kleven" aria-expanded="false" aria-label="Play episode: Matthew Tkachuk on His Hit on Tyler Kleven"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg><span class="dot" aria-hidden="true"></span>Play episode</button>
+        </div>
+        <div class="case-body">
+          <div class="case-head">
+            <h3>Wingmen</h3>
+            <span class="role mono">Producer, Santa Monica</span>
+          </div>
+          <dl class="facts">
+            <div><dt>Show</dt><dd>Separate weekly podcast show and digital series produced and scaled at Wave Sports and Entertainment.</dd></div>
+            <div><dt>My part</dt><dd>Developed the show formats, segments and rundowns and ran the same weekly pipeline as Almost Athletes: two full episodes per week, plus segment cutdowns and social videos.</dd></div>
+            <div><dt>Post</dt><dd>Edit direction, selects, cut notes and QC for every episode and social cutdown.</dd></div>
+          </dl>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCE ================= -->
+<section class="band" id="experience">
+  <div class="wrap">
+    <div class="band-head">
+      <h2>Experience</h2>
+      <span class="mono">Five roles</span>
+    </div>
+    <div class="rows">
+
+      <div class="row">
+        <span class="when">October 2026 to Present</span>
+        <div>
+          <h3>UNINTERRUPTED</h3>
+          <p class="title">Producer</p>
+          <ul>
+            <li>Lead editorial development and weekly rundowns for UNINTERRUPTED Weekly, featuring PJ Tucker and Cam Jordan.</li>
+            <li>Oversee postproduction and deliver final episodes.</li>
+            <li>Research NFL, NBA and athlete culture stories, turning timely headlines into evergreen athlete led conversations and recurring segments.</li>
+            <li>Create talent briefs, guest prep and taping outlines with executive producers and the production team.</li>
+          </ul>
+        </div>
+        <span class="where">Los Angeles</span>
+      </div>
+
+      <div class="row">
+        <span class="when">May 2026 to October 2026</span>
+        <div>
+          <h3>PAVE Studios</h3>
+          <p class="title">Producer, content and YouTube strategy</p>
+          <ul>
+            <li>Produced digital video and podcast programming across four series totalling 12.26 million views and nearly four million watch hours across their reporting periods.</li>
+            <li>Produced Clues at 16.75 million lifetime channel views and Crimes of Reddit at 3.41 million; the two channels together reach about 179,000 subscribers.</li>
+            <li>Oversaw episode programming, script development with writers, recording production and postproduction with editors across true crime and history programming.</li>
+            <li>Owned YouTube titles, thumbnail design, descriptions, chapters and A/B tests, guided by click through and retention analytics.</li>
+            <li>Developed Declassified with Tracy Walder, and wrote trailer scripts and produced trailers, promotional videos and social clips.</li>
+          </ul>
+        </div>
+        <span class="where">Content and YouTube strategy</span>
+      </div>
+
+      <div class="row">
+        <span class="when">August 2025 to May 2026</span>
+        <div>
+          <h3>Wave Sports and Entertainment</h3>
+          <p class="title">Producer</p>
+          <ul>
+            <li>Produced digital series and weekly podcasts, including Almost Athletes and Wingmen; developed the formats, segments and rundowns.</li>
+            <li>Almost Athletes and Wingmen together hold 75.86 million lifetime channel views and 228,000 subscribers.</li>
+            <li>Led postproduction selects, cut notes, QC, publishing and social cutdowns, and optimised titles, thumbnails and descriptions.</li>
+            <li>Managed media assets and on site production operations, working with talent, editors and social teams on weekly content plans.</li>
+          </ul>
+        </div>
+        <span class="where">Santa Monica</span>
+      </div>
+
+      <div class="row">
+        <span class="when">January 2022 to August 2025</span>
+        <div>
+          <h3>NFL Media</h3>
+          <p class="title">Producer</p>
+          <ul>
+            <li>Emmy nominated cinematographer for 9066: Fear, Football, and the Theft of Freedom.</li>
+            <li>Produced NFL Generations: Austin Ekeler and LaDainian Tomlinson.</li>
+            <li>Led content development and execution for two seasons of NFL AAPI: Cooking Up Culture.</li>
+            <li>Oversaw production and postproduction teams for major NFL events, including Super Bowls 56, 57, 58 and 59.</li>
+            <li>Operated camera, lighting and grip equipment throughout production. Pitched and developed ideas, arranged interviews and acquired footage for stories.</li>
+          </ul>
+        </div>
+        <span class="where">Los Angeles</span>
+      </div>
+
+      <div class="row">
+        <span class="when">January 2019 to November 2022</span>
+        <div>
+          <h3>Hound Print and Design</h3>
+          <p class="title">Creative Director, Junior Content Strategist</p>
+          <ul>
+            <li>Led creative direction and execution for multimedia campaigns, driving brand awareness and client engagement.</li>
+            <li>Developed content strategies aligned with brand objectives and managed creative teams to raise production quality.</li>
+          </ul>
+        </div>
+        <span class="where">Print and design</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= CAPABILITIES ================= -->
+<section class="band" id="capabilities">
+  <div class="wrap">
+    <div class="band-head">
+      <h2>Capabilities</h2>
+      <span class="mono">Concept to publication</span>
+    </div>
+    <div class="caps">
+      <div class="cap">
+        <h3>Development</h3>
+        <ul>
+          <li>Show development and programming</li>
+          <li>Story research and rundowns</li>
+          <li>Talent briefs and guest prep</li>
+          <li>Script development with writers</li>
+          <li>Trailer writing</li>
+        </ul>
+      </div>
+      <div class="cap">
+        <h3>Production</h3>
+        <ul>
+          <li>Talent and recording production</li>
+          <li>Weekly episode pipelines</li>
+          <li>Field and studio production</li>
+          <li>Media asset management</li>
+        </ul>
+      </div>
+      <div class="cap">
+        <h3>Post production</h3>
+        <ul>
+          <li>Edit direction and selects</li>
+          <li>Cut notes and QC</li>
+          <li>Postproduction with editors</li>
+          <li>Social cutdowns</li>
+        </ul>
+      </div>
+      <div class="cap">
+        <h3>YouTube strategy and packaging</h3>
+        <ul>
+          <li>YouTube strategy and SEO</li>
+          <li>Titles and thumbnail design</li>
+          <li>Descriptions and chapters</li>
+          <li>CTR, retention and A/B testing</li>
+        </ul>
+      </div>
+      <div class="cap">
+        <h3>Promotional content</h3>
+        <ul>
+          <li>Trailers and promotional videos</li>
+          <li>Social clips and cutdowns</li>
+          <li>Launch packaging</li>
+        </ul>
+      </div>
+      <div class="cap">
+        <h3>Camera and field</h3>
+        <ul>
+          <li>Camera operation</li>
+          <li>Lighting and grip</li>
+          <li>Field and event production</li>
+          <li><a href="camera.html">Full camera credits and projects</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EDUCATION + CONTACT ================= -->
+<section class="band" id="contact">
+  <div class="wrap two">
+    <div class="edu">
+      <span class="mono">Education</span>
+      <h3>University of Oregon</h3>
+      <p>Bachelor of Science, Journalism, 2016 to 2020.</p>
+    </div>
+    <div class="contact">
+      <span class="mono label">Contact</span>
+      <a class="mail" href="mailto:jrdawes897@gmail.com">jrdawes897@gmail.com</a>
+      <p>Open to producer roles and show development work across sports, history, true crime and digital video. Full camera and field production credits are on the camera and field page.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<script src="assets/video-facade.js?v=5"></script>
+
+<footer>
+  <div class="wrap foot-in">
+    <span class="mono">Joseph Dawes, Los Angeles, CA</span>
+    <span class="mono"><a href="camera.html">Camera and field production</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

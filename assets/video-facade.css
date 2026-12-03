@@ -1,0 +1,60 @@
+/* ============================================================
+   Video facade.
+   The card keeps its real artwork as the poster and adds a play
+   control. The YouTube player is only injected when someone asks
+   for it, so the page never downloads video it is not showing and
+   no third party script runs until a click. One video at a time.
+   ============================================================ */
+.case-media.has-video{position:relative}
+.case-media.has-video .play{
+  position:absolute;left:clamp(10px,1.4vw,18px);bottom:clamp(10px,1.4vw,18px);z-index:3;
+  display:inline-flex;align-items:center;gap:9px;border:0;cursor:pointer;
+  font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  font-weight:500;background:var(--facade-accent,var(--sig,#ff4d00));color:#050506;
+  padding:11px 14px;min-height:44px}
+.case-media.has-video .play:hover{background:var(--facade-accent2,var(--sig2,#00e5ff))}
+.case-media.has-video .play svg{width:11px;height:11px;fill:currentColor;flex:none}
+.case-media.has-video .play .dot{width:7px;height:7px;border-radius:50%;background:#050506;
+  flex:none;animation:facadePulse 1.9s ease-in-out infinite}
+@keyframes facadePulse{0%,100%{opacity:.35}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.case-media.has-video .play .dot{animation:none}}
+/* the poster itself signals it is playable */
+.case-media.has-video::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;
+  box-shadow:inset 0 0 0 0 var(--facade-accent,var(--sig,#ff4d00));
+  transition:box-shadow .25s ease}
+.case-media.has-video:hover::after{
+  box-shadow:inset 0 0 0 3px var(--facade-accent,var(--sig,#ff4d00))}
+@media(prefers-reduced-motion:reduce){.case-media.has-video::after{transition:none}}
+
+/* playing: the panel stops being a poster and becomes a real player.
+   The aspect ratio has to be released, otherwise a square art plate or a
+   4 to 1 banner would crop the video. */
+.case-media.playing,.case.wide .case-media.playing{
+  aspect-ratio:auto !important;min-height:0;display:block;padding:0;overflow:hidden;
+  background:#000}
+.case-media.playing > *:not(.facade-frame){display:none !important}
+/* A playing card drops to a single column so the window spans the full card
+   width, the same size as the wide banner cards, instead of staying inside a
+   narrow media column. Attached by the script alongside the panel class. */
+.case.card-playing{grid-template-columns:1fr}
+.case.card-playing .case-media.playing{width:100%}
+@media(max-width:900px){.case.card-playing .case-media.playing{width:100%}}
+.facade-frame{position:relative;width:100%;background:#000}
+.facade-video{position:relative;aspect-ratio:16/9;width:100%;background:#000}
+.facade-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.facade-bar{display:flex;align-items:center;gap:clamp(10px,1.4vw,18px);flex-wrap:wrap;
+  padding:11px clamp(12px,1.4vw,18px);background:#0b0b0d;border-top:1px solid var(--line,#222)}
+.facade-bar .mono{color:var(--facade-accent,var(--sig,#ff4d00));flex:none}
+.facade-bar strong{font-family:var(--f-display);font-weight:700;text-transform:uppercase;
+  font-size:clamp(14px,1.3vw,18px);line-height:1.1;color:#f4f1ec;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
+.facade-close{margin-left:auto;flex:none;background:none;cursor:pointer;min-height:44px;
+  border:1px solid var(--line2,#333);color:#cfc9c0;
+  font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  padding:10px 13px}
+.facade-close:hover{border-color:var(--facade-accent,var(--sig,#ff4d00));
+  color:var(--facade-accent,var(--sig,#ff4d00))}
+@media(max-width:600px){
+  .facade-bar strong{white-space:normal}
+  .facade-close{margin-left:0;width:100%}
+}
